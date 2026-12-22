@@ -1,154 +1,60 @@
-# LangChain Research Assistant
+# Multi-Agent Research Assistant
 
-A multi-agent research workflow built with LangChain, Groq, Tavily, and Streamlit. The project searches the web for relevant sources, scrapes the most useful page, writes a structured research report, and has a critic model review the output.
+A LangChain-powered research workflow that searches the web, reads a relevant source, drafts a structured report, and asks a critic chain to review it. A Streamlit interface makes the workflow easy to try locally.
 
-## Overview
+## What it does
 
-This project demonstrates a research pipeline made of:
+- Searches for recent material with Tavily.
+- Extracts readable content from a selected result.
+- Produces a report with an introduction, key findings, conclusion, and sources.
+- Reviews the draft and returns a score, strengths, improvement areas, and verdict.
 
-- a search agent that queries the web using Tavily
-- a reader agent that scrapes a selected URL
-- a writer chain that generates a research report
-- a critic chain that evaluates the final report
-- a Streamlit UI for interacting with the system
+## Built with
 
-The main logic lives in:
+Python 3.12+, LangChain, Groq, Tavily, BeautifulSoup, readability-lxml, trafilatura, and Streamlit.
 
-- [src/agents/agents.py](src/agents/agents.py)
-- [src/pipelines/pipleine.py](src/pipelines/pipleine.py)
-- [src/tools/tools.py](src/tools/tools.py)
-- [app.py](app.py)
-- [main.py](main.py)
+## Run locally
 
-## Features
+1. Clone the repository and enter the project directory:
 
-### Search agent
-The search agent uses Tavily to find recent and relevant information about a topic.
+   ```bash
+   git clone https://github.com/daipayan-dev/LangChain-MultiAgent-Research-System.git
+   cd LangChain-MultiAgent-Research-System
+   ```
 
-### Reader agent
-The reader agent scrapes the best URL returned by the search step and extracts readable content.
+2. Create and activate a virtual environment, then install dependencies:
 
-### Writer chain
-The writer chain creates a structured report with:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+   pip install -r requirements.txt
+   ```
 
-- Introduction
-- Key Findings
-- Conclusion
-- Sources
+3. Create a `.env` file in the project root and add your API keys:
 
-### Critic chain
-The critic chain reviews the generated report and gives:
+   ```env
+   GROQ_API_KEY=your_groq_api_key
+   TAVILY_API_KEY=your_tavily_api_key
+   ```
 
-- a score
-- strengths
-- areas for improvement
-- a verdict
+4. Start the interface:
 
-### Streamlit interface
-The app includes a styled UI that allows the user to submit a research topic and view the pipeline output.
+   ```bash
+   streamlit run app.py
+   ```
 
-## Project structure
+Keep API keys private; do not commit your `.env` file. The application makes external search and model API calls, so valid credentials and network access are required.
+
+## Project layout
 
 ```text
-LangChain_Project/
-├── app.py
-├── main.py
-├── pyproject.toml
-├── requirements.txt
-├── README.md
-├── src/
-│   ├── agents/
-│   │   ├── __init__.py
-│   │   └── agents.py
-│   ├── pipelines/
-│   │   ├── __init__.py
-│   │   └── pipleine.py
-│   ├── tools/
-│   │   ├── __init__.py
-│   │   └── tools.py
-│   └── __init__.py
-└── .env
+.
+├── app.py                       # Streamlit interface
+├── main.py                      # Command-line entry point
+└── src/
+    ├── agents/agents.py         # Agent and chain definitions
+    ├── pipelines/pipleine.py    # Research workflow
+    └── tools/tools.py           # Search and reading tools
 ```
 
-## Tech stack
-
-- Python 3.12+
-- LangChain
-- Groq LLM via `langchain-groq`
-- Tavily search API
-- BeautifulSoup + readability + trafilatura for scraping
-- Streamlit for interface
-
-## Environment variables
-
-Create a `.env` file in the project root with the following values:
-
-```env
-TAVILY_API_KEY=your_tavily_api_key
-GROQ_API_KEY=your_groq_api_key
-```
-
-## Installation
-
-1. Clone the repository.
-2. Create a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-3. Activate it:
-
-On Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-On macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-4. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Run the app
-
-### Streamlit UI
-
-```bash
-streamlit run app.py
-```
-
-### Direct pipeline run
-
-```bash
-python main.py
-```
-
-## Example usage
-
-The pipeline is designed to work like this:
-
-```python
-from src.pipelines.pipleine import run_research_pipeline
-
-result = run_research_pipeline("Impact of AI on the future of work and employment")
-print(result["report"])
-print(result["feedback"])
-```
-
-## Notes
-
-- The scraper uses several extraction strategies to improve article readability.
-- The search and reading workflow is intentionally lightweight and easy to extend.
-- The tool set can be expanded with additional agents or data sources for more complex research tasks.
-
-## License
-
-This project is intended for learning, experimentation, and research workflows.
+Generated research is a starting point, not a substitute for checking the cited sources.
