@@ -26,7 +26,7 @@ Python 3.12+, LangChain, Groq, Tavily, BeautifulSoup, readability-lxml, trafilat
 
    ```bash
    python -m venv .venv
-   source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+   source .venv/bin/activate  # Windows PowerShell: .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
 
